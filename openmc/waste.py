@@ -127,7 +127,9 @@ def _waste_disposal_rating(
     """
     if limits == 'Fetter':
         # Specific activity limits for radionuclides with half-lives between 5
-        # years and 1e12 years from Table 2 in Fetter
+        # years and 1e12 years from Table 2 in Fetter. The paper lists Eu-150m
+        # (36 y), Hf-178m (31 y), and Ir-192m (241 y), which are Eu150, Hf178_m2,
+        # and Ir192_m2 in ENDF/B-VIII.0.
         limits = {
             "Be10": 5.0e3,
             "C14": 6.0e2,
@@ -162,7 +164,7 @@ def _waste_disposal_rating(
             "Ba133": 2.0e8,
             "La137": 2.0e2,
             "Sm151": 5.0e7,
-            "Eu150_m1": 3.0e3,
+            "Eu150": 3.0e3,
             "Eu152": 3.0e5,
             "Eu154": 5.0e6,
             "Gd148": 2.0e5,
@@ -171,10 +173,10 @@ def _waste_disposal_rating(
             "Tb158": 4.0e0,
             "Dy154": 1.0e3,
             "Ho166_m1": 2.0e-1,
-            "Hf178_m1": 9.0e3,
+            "Hf178_m2": 9.0e3,
             "Hf182": 2.0e-1,
             "Re186_m1": 2.0e1,
-            "Ir192_m1": 1.0e0,
+            "Ir192_m2": 1.0e0,
             "Pt193": 2.0e8,
             "Hg194": 5.0e-1,
             "Pb202": 6.0e-1,

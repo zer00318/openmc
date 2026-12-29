@@ -100,3 +100,27 @@ def test_waste_disposal_rating():
     wdr = mat.waste_disposal_rating(limits={'K40': 4*ci_m3}, by_nuclide=True)
     assert isinstance(wdr, dict)
     assert wdr['K40'] == pytest.approx(1/4)
+
+
+@pytest.mark.parametrize(
+    "long_lived, short_lived, limit",
+    [
+        ("Eu150", "Eu150_m1", 3.0e3),
+        ("Hf178_m2", "Hf178_m1", 9.0e3),
+        ("Ir192_m2", "Ir192_m1", 1.0),
+    ]
+)
+def test_waste_disposal_rating_fetter_isomers(long_lived, short_lived, limit):
+    """Fetter limits apply to the long-lived state, not a short-lived isomer"""
+    def rating(nuclide):
+        mat = openmc.Material()
+        mat.add_nuclide(nuclide, 1.0)
+        mat.set_density('atom/b-cm', 1.0e-10)
+        ci_m3 = mat.get_activity(units='Ci/m3')
+        return mat.waste_disposal_rating(limits='Fetter'), ci_m3
+
+    wdr, ci_m3 = rating(long_lived)
+    assert wdr == pytest.approx(ci_m3 / limit)
+
+    wdr, _ = rating(short_lived)
+    assert wdr == 0.0
